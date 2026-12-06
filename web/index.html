@@ -40,25 +40,30 @@
     }
     .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
     .nav-links a:hover { color: var(--text); }
-    .hero { text-align: center; padding: 72px 0 48px; }
+    .hero { text-align: center; padding: 68px 0 44px; }
     .badge {
       display: inline-block; padding: 6px 14px; border-radius: 999px;
       background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.4);
       color: #93c5fd; font-size: 13px; font-weight: 600; margin-bottom: 20px;
     }
     h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
-    .subtitle { max-width: 720px; margin: 0 auto 32px; color: var(--muted); font-size: 17px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 16px; }
+    .subtitle { max-width: 740px; margin: 0 auto 30px; color: var(--muted); font-size: 17px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 18px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 15px;
+      padding: 13px 20px; border-radius: 8px; font-weight: 600; font-size: 14.5px;
       transition: background 0.15s, transform 0.15s; border: 1px solid transparent;
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
     .btn-secondary { background: var(--surface); border-color: var(--border); color: var(--text); }
-    .btn-secondary:hover { background: var(--surface-2); }
-    .meta-note { font-size: 13px; color: var(--muted); }
+    .btn-secondary:hover { background: var(--surface-2); transform: translateY(-1px); }
+    .trust-bar {
+      display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px;
+      padding: 8px 16px; border-radius: 999px; background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3); font-size: 13px; color: #a7f3d0;
+    }
+    .trust-bar a { color: #6ee7b7; text-decoration: underline; font-weight: 600; }
     section { padding: 48px 0; }
     h2 { font-size: 28px; margin-bottom: 10px; }
     .section-sub { color: var(--muted); margin-bottom: 28px; }
@@ -74,8 +79,15 @@
       align-self: flex-start; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
       background: rgba(16, 185, 129, 0.14); color: #6ee7b7;
     }
-    .dl-footer { margin-top: auto; padding-top: 10px; }
+    .dl-footer { margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
     .dl-footer .btn { width: 100%; font-size: 14px; padding: 10px 14px; }
+    .vt-link {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12.5px; color: #6ee7b7; padding: 7px 10px; border-radius: 6px;
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.22);
+    }
+    .vt-link:hover { background: rgba(16, 185, 129, 0.16); }
+    .hash-code { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); }
     .alert {
       background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 10px; padding: 16px 20px; font-size: 13.5px; color: #fde68a; margin-top: 22px;
@@ -111,22 +123,39 @@
           Desinstala programas con limpieza controlada de residuos, recupera espacio en <code>C:\Windows\Installer</code>,
           repara Windows y monitorea tu disco, RAM y red desde un solo lugar.
         </p>
+
+        <!-- Las 3 versiones accesibles directamente desde el primer bloque -->
         <div class="cta-row">
           <a id="cta-standalone" class="btn btn-primary"
              href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/AdriErase_Setup_x64_Standalone.msi">
-            Descargar Instalador Standalone (x64)
+            Descargar Standalone (.msi • ~50 MB)
           </a>
           <a id="cta-portable" class="btn btn-secondary"
              href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/AdriErase_v3.1.0_Portable_x64.zip">
-            Descargar Edición Portable (USB)
+            Descargar Portable USB (.zip • ~58 MB)
+          </a>
+          <a id="cta-lite" class="btn btn-secondary"
+             href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/AdriErase_Setup_x64_Lite.msi">
+            Descargar Lite (.msi • ~1,8 MB)
           </a>
         </div>
-        <p class="meta-note">Gratis • 100% nativo x64 • Respaldos automáticos antes de borrar</p>
+
+        <div class="trust-bar">
+          <span>Gratis • 100% nativo x64 • Respaldos automáticos</span>
+          <span>•</span>
+          <a href="https://www.virustotal.com/gui/file/1983d7a027c00d83bc87d619571e2994c34cf8aee42328199279adaf2b8ac900" target="_blank" rel="noopener">
+            Ver en VirusTotal
+          </a>
+          <span>•</span>
+          <a href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">
+            SHA256SUMS.txt
+          </a>
+        </div>
       </section>
 
       <section id="descargas">
-        <h2>Elige tu edición</h2>
-        <p class="section-sub">Todas las descargas se sirven directamente desde GitHub Releases con verificación SHA-256.</p>
+        <h2>Elige tu edición y verifica su seguridad</h2>
+        <p class="section-sub">Todas las descargas se sirven desde GitHub Releases con suma SHA-256 y enlace directo a VirusTotal.</p>
         <div class="grid-3">
           <div class="card featured">
             <span class="tag">Recomendado</span>
@@ -136,6 +165,10 @@
               <a id="dl-standalone" class="btn btn-primary"
                  href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/AdriErase_Setup_x64_Standalone.msi">
                 Descargar Standalone (.msi)
+              </a>
+              <a class="vt-link" href="https://www.virustotal.com/gui/file/1983d7a027c00d83bc87d619571e2994c34cf8aee42328199279adaf2b8ac900" target="_blank" rel="noopener">
+                <span>Verificar en VirusTotal</span>
+                <span class="hash-code">SHA256: 1983d7a0…8ac900</span>
               </a>
             </div>
           </div>
@@ -149,6 +182,10 @@
                  href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/AdriErase_v3.1.0_Portable_x64.zip">
                 Descargar Portable (.zip)
               </a>
+              <a class="vt-link" href="https://www.virustotal.com/gui/file/d3cac339ce621170c6a2ab1e69dbeaaebc6642e3dc73b2d2f82ac5f0978958c2" target="_blank" rel="noopener">
+                <span>Verificar en VirusTotal</span>
+                <span class="hash-code">SHA256: d3cac339…8958c2</span>
+              </a>
             </div>
           </div>
 
@@ -161,6 +198,10 @@
                  href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/AdriErase_Setup_x64_Lite.msi">
                 Descargar Lite (.msi)
               </a>
+              <a class="vt-link" href="https://www.virustotal.com/gui/file/c73b00eb1114b90db97879b6e1f231d7c6118320cd09313d55acc9837508fa77" target="_blank" rel="noopener">
+                <span>Verificar en VirusTotal</span>
+                <span class="hash-code">SHA256: c73b00eb…508fa77</span>
+              </a>
             </div>
           </div>
         </div>
@@ -169,8 +210,9 @@
           <strong>Nota sobre Windows SmartScreen y verificación SHA-256:</strong>
           Como proyecto independiente sin certificado comercial Authenticode todavía, Windows puede mostrar
           <em>"Windows protegió su PC"</em> al ejecutar el instalador. Haz clic en <strong>Más información → Ejecutar de todas formas</strong>.
-          Puedes verificar la integridad de cualquier descarga con
-          <a href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/SHA256SUMS.txt" style="text-decoration:underline;">SHA256SUMS.txt</a>.
+          Puedes comprobar la integridad de cualquier descarga con
+          <a href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/SHA256SUMS.txt" style="text-decoration:underline;">SHA256SUMS.txt</a>
+          o directamente en los enlaces de <strong>VirusTotal</strong> arriba.
         </div>
       </section>
 
@@ -239,7 +281,6 @@
   </div>
 
   <script>
-    // Sincroniza automáticamente el número de versión y el enlace Portable con el último Release en GitHub
     fetch("https://api.github.com/repos/desarrolloadrianpiedra-prog/AdriErase/releases/latest")
       .then(r => r.ok ? r.json() : null)
       .then(rel => {
@@ -250,7 +291,7 @@
         const std = find("standalone.msi"), lite = find("lite.msi"), port = find("portable");
         if (std) { document.getElementById("cta-standalone").href = std; document.getElementById("dl-standalone").href = std; }
         if (port) { document.getElementById("cta-portable").href = port; document.getElementById("dl-portable").href = port; }
-        if (lite) { document.getElementById("dl-lite").href = lite; }
+        if (lite) { document.getElementById("cta-lite").href = lite; document.getElementById("dl-lite").href = lite; }
       })
       .catch(() => {});
   </script>
