@@ -288,7 +288,6 @@
       <section id="comentarios">
         <h2>Comentarios y sugerencias</h2>
         <p class="section-sub">¿Encontraste un fallo o tienes una idea para mejorar AdriErase? Escríbenos sin necesidad de crear cuenta.</p>
-        <!-- shortcut: FormSubmit requires 1-time email activation on first send; swap email for its opaque hash token once activated -->
         <form id="feedback-form" class="feedback-form">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
           <div class="form-row">
@@ -368,7 +367,7 @@
         const data = new FormData(form);
         data.append("_subject", `AdriErase Feedback: ${data.get("tipo")}`);
         data.append("_template", "table");
-        const res = await fetch("https://formsubmit.co/ajax/desarrolloadrianpiedra@gmail.com", {
+        const res = await fetch("https://formsubmit.co/ajax/139f6f73beac62e238e82c31e847ecf0", {
           method: "POST",
           headers: { "Accept": "application/json" },
           body: data
