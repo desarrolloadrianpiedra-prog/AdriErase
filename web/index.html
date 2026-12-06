@@ -207,10 +207,13 @@
         </div>
 
         <div class="alert">
-          <strong>Nota sobre Windows SmartScreen y verificación SHA-256:</strong>
+          <strong>Nota sobre Windows SmartScreen y VirusTotal:</strong>
           Como proyecto independiente sin certificado comercial Authenticode todavía, Windows puede mostrar
-          <em>"Windows protegió su PC"</em> al ejecutar el instalador. Haz clic en <strong>Más información → Ejecutar de todas formas</strong>.
-          Puedes comprobar la integridad de cualquier descarga con
+          <em>"Windows protegió su PC"</em> (haz clic en <strong>Más información → Ejecutar de todas formas</strong>),
+          y algún motor heurístico menor en VirusTotal (como <em>Zillya</em>) puede marcar una alerta genérica <code>Tool.*</code>
+          por el uso de APIs de administración de Windows (SMART/NVMe, Registro, SFC/DISM). Todos los antivirus principales
+          (Microsoft Defender, Bitdefender, Kaspersky, ESET, Malwarebytes, etc.) lo reportan limpio.
+          Puedes verificar las sumas en
           <a href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/SHA256SUMS.txt" style="text-decoration:underline;">SHA256SUMS.txt</a>
           o directamente en los enlaces de <strong>VirusTotal</strong> arriba.
         </div>
