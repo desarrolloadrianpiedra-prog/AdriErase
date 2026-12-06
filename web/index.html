@@ -92,6 +92,21 @@
       background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 10px; padding: 16px 20px; font-size: 13.5px; color: #fde68a; margin-top: 22px;
     }
+    .feedback-form {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 24px; max-width: 720px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 14px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--accent);
+    }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .form-status { font-size: 13.5px; }
     footer {
       border-top: 1px solid var(--border); padding: 32px 0 48px; margin-top: 28px;
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
@@ -110,7 +125,8 @@
         <a href="#descargas">Descargas</a>
         <a href="#funciones">Funciones</a>
         <a href="#seguridad">Seguridad</a>
-        <a href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/issues" target="_blank" rel="noopener">Soporte / Issues</a>
+        <a href="#comentarios">Comentarios</a>
+        <a href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/issues" target="_blank" rel="noopener">Issues</a>
       </nav>
     </header>
 
@@ -268,6 +284,41 @@
           </div>
         </div>
       </section>
+
+      <section id="comentarios">
+        <h2>Comentarios y sugerencias</h2>
+        <p class="section-sub">¿Encontraste un fallo o tienes una idea para mejorar AdriErase? Escríbenos sin necesidad de crear cuenta.</p>
+        <!-- shortcut: FormSubmit requires 1-time email activation on first send; swap email for its opaque hash token once activated -->
+        <form id="feedback-form" class="feedback-form">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          <div class="form-row">
+            <label class="field">
+              <span>Tipo</span>
+              <select name="tipo" id="fb-tipo">
+                <option value="Sugerencia">Sugerencia de mejora</option>
+                <option value="Reporte de fallo">Reporte de fallo</option>
+                <option value="Opinión general">Opinión general</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Versión / Windows (opcional)</span>
+              <input type="text" name="entorno" id="fb-entorno" placeholder="Ej. v3.1.0 • Windows 11" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Tu correo (opcional, solo si deseas respuesta)</span>
+            <input type="email" name="email" id="fb-email" placeholder="nombre@ejemplo.com" />
+          </label>
+          <label class="field">
+            <span>Comentario *</span>
+            <textarea name="mensaje" id="fb-mensaje" rows="4" required placeholder="Cuéntanos cómo te fue con AdriErase, qué mejorarías o qué ocurrió..."></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" id="fb-submit" class="btn btn-primary" style="cursor:pointer;">Enviar comentario</button>
+            <span id="fb-status" class="form-status"></span>
+          </div>
+        </form>
+      </section>
     </main>
 
     <footer>
@@ -297,6 +348,42 @@
         if (lite) { document.getElementById("cta-lite").href = lite; document.getElementById("dl-lite").href = lite; }
       })
       .catch(() => {});
+
+    // Prellenar entorno si se abre desde el botón "Enviar comentarios" de AdriErase
+    const params = new URLSearchParams(location.search);
+    const vParam = params.get("v"), osParam = params.get("os");
+    if (vParam || osParam) {
+      document.getElementById("fb-entorno").value = [vParam ? `v${vParam}` : "", osParam || ""].filter(Boolean).join(" • ");
+    }
+
+    document.getElementById("feedback-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById("fb-submit");
+      const status = document.getElementById("fb-status");
+      btn.disabled = true;
+      status.style.color = "var(--muted)";
+      status.textContent = "Enviando...";
+      try {
+        const data = new FormData(form);
+        data.append("_subject", `AdriErase Feedback: ${data.get("tipo")}`);
+        data.append("_template", "table");
+        const res = await fetch("https://formsubmit.co/ajax/desarrolloadrianpiedra@gmail.com", {
+          method: "POST",
+          headers: { "Accept": "application/json" },
+          body: data
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        form.reset();
+        status.style.color = "var(--success)";
+        status.textContent = "¡Gracias! Tu comentario fue enviado correctamente.";
+      } catch {
+        status.style.color = "var(--warning)";
+        status.innerHTML = 'No se pudo enviar ahora. Puedes reportarlo en <a href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/issues" target="_blank" rel="noopener" style="text-decoration:underline;">GitHub Issues</a>.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>
