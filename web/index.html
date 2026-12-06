@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdriErase — Desinstalación avanzada y mantenimiento de Windows</title>
+  <meta name="description" content="AdriErase: desinstalador avanzado, limpieza controlada de residuos y C:\Windows\Installer, analizador de espacio, salud SMART/RAM, reparación SFC/DISM y herramientas de red para Windows 10 y 11 (x64)." />
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    :root {
+      --bg: #0f1217;
+      --surface: #171c24;
+      --surface-2: #1e2530;
+      --border: #2c3544;
+      --text: #f3f5f8;
+      --muted: #9ca7b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #162238 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #0078d4, #1d4ed8);
+      display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #fff;
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .hero { text-align: center; padding: 72px 0 48px; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #93c5fd; font-size: 13px; font-weight: 600; margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .subtitle { max-width: 720px; margin: 0 auto 32px; color: var(--muted); font-size: 17px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 15px;
+      transition: background 0.15s, transform 0.15s; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover { background: var(--surface-2); }
+    .meta-note { font-size: 13px; color: var(--muted); }
+    section { padding: 48px 0; }
+    h2 { font-size: 28px; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); margin-bottom: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25); }
+    .card h3 { font-size: 17px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .tag {
+      align-self: flex-start; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+      background: rgba(16, 185, 129, 0.14); color: #6ee7b7;
+    }
+    .dl-footer { margin-top: auto; padding-top: 10px; }
+    .dl-footer .btn { width: 100%; font-size: 14px; padding: 10px 14px; }
+    .alert {
+      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px; padding: 16px 20px; font-size: 13.5px; color: #fde68a; margin-top: 22px;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0 48px; margin-top: 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+      color: var(--muted); font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">A</div>
+        <span>AdriErase</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#descargas">Descargas</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/issues" target="_blank" rel="noopener">Soporte / Issues</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="badge" id="version-badge">Versión v3.1.0 • Windows 10 y 11 (x64)</div>
+        <h1>Desinstalación avanzada y mantenimiento real para Windows</h1>
+        <p class="subtitle">
+          Suite nativa en C# y .NET 10 LTS (WPF). Sin anuncios, sin telemetría y sin procesos ocultos.
+          Desinstala programas con limpieza controlada de residuos, recupera espacio en <code>C:\Windows\Installer</code>,
+          repara Windows y monitorea tu disco, RAM y red desde un solo lugar.
+        </p>
+        <div class="cta-row">
+          <a id="cta-standalone" class="btn btn-primary"
+             href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/AdriErase_Setup_x64_Standalone.msi">
+            Descargar Instalador Standalone (x64)
+          </a>
+          <a id="cta-portable" class="btn btn-secondary"
+             href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/AdriErase_v3.1.0_Portable_x64.zip">
+            Descargar Edición Portable (USB)
+          </a>
+        </div>
+        <p class="meta-note">Gratis • 100% nativo x64 • Respaldos automáticos antes de borrar</p>
+      </section>
+
+      <section id="descargas">
+        <h2>Elige tu edición</h2>
+        <p class="section-sub">Todas las descargas se sirven directamente desde GitHub Releases con verificación SHA-256.</p>
+        <div class="grid-3">
+          <div class="card featured">
+            <span class="tag">Recomendado</span>
+            <h3>Instalador Standalone (MSI)</h3>
+            <p>Incluye todo el runtime de .NET 10 (~50 MB). Funciona en cualquier Windows 10/11 de 64 bits sin instalar requisitos previos.</p>
+            <div class="dl-footer">
+              <a id="dl-standalone" class="btn btn-primary"
+                 href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/AdriErase_Setup_x64_Standalone.msi">
+                Descargar Standalone (.msi)
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="tag" style="background:rgba(59,130,246,0.15);color:#93c5fd;">Ideal para USB / Técnicos</span>
+            <h3>Edición Portable (ZIP)</h3>
+            <p>Un solo ejecutable autocontenido (~58 MB). Guarda su base de datos y respaldos en <code>.\Data\</code> sin dejar rastro en el equipo anfitrión.</p>
+            <div class="dl-footer">
+              <a id="dl-portable" class="btn btn-secondary"
+                 href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/AdriErase_v3.1.0_Portable_x64.zip">
+                Descargar Portable (.zip)
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="tag" style="background:rgba(156,167,184,0.16);color:#cbd5e1;">Ultraligero (~1,8 MB)</span>
+            <h3>Instalador Lite (MSI)</h3>
+            <p>Para equipos que ya tienen instalado <strong>.NET 10 Desktop Runtime (x64)</strong>. Misma funcionalidad completa en menos de 2 MB.</p>
+            <div class="dl-footer">
+              <a id="dl-lite" class="btn btn-secondary"
+                 href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/AdriErase_Setup_x64_Lite.msi">
+                Descargar Lite (.msi)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert">
+          <strong>Nota sobre Windows SmartScreen y verificación SHA-256:</strong>
+          Como proyecto independiente sin certificado comercial Authenticode todavía, Windows puede mostrar
+          <em>"Windows protegió su PC"</em> al ejecutar el instalador. Haz clic en <strong>Más información → Ejecutar de todas formas</strong>.
+          Puedes verificar la integridad de cualquier descarga con
+          <a href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/releases/latest/download/SHA256SUMS.txt" style="text-decoration:underline;">SHA256SUMS.txt</a>.
+        </div>
+      </section>
+
+      <section id="funciones">
+        <h2>Todo en una sola herramienta nativa</h2>
+        <p class="section-sub">Diseñada para usuarios exigentes y técnicos de soporte Windows.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Desinstalador + Limpieza profunda</h3>
+            <p>Inventario Win32, MSI y Microsoft Store, exportación CSV/TXT, creación de punto de restauración previo y escaneo de residuos por confianza (Alta, Media y Baja).</p>
+          </div>
+          <div class="card">
+            <h3>Desinstalar desde carpeta</h3>
+            <p>Indica la carpeta de una aplicación para localizar carpetas huérfanas y claves del Registro asociadas en el sistema y limpiarlas en lote con respaldo previo.</p>
+          </div>
+          <div class="card">
+            <h3>Limpieza de Windows y C:\Windows\Installer</h3>
+            <p>Temporales, papelera, cachés por navegador y escáner seguro de paquetes <code>.msi</code>/<code>.msp</code> huérfanos en <code>C:\Windows\Installer</code> sin tocar paquetes activos.</p>
+          </div>
+          <div class="card">
+            <h3>Analizador rápido de espacio</h3>
+            <p>Recorrido paralelo de alto rendimiento para descubrir al instante qué carpetas y archivos ocupan más espacio en tu SSD o disco duro.</p>
+          </div>
+          <div class="card">
+            <h3>Salud de Disco (SMART/NVMe) y RAM</h3>
+            <p>Temperatura, desgaste/vida útil, horas de encendido, módulos DIMM instalados y acceso directo al Diagnóstico de memoria de Windows.</p>
+          </div>
+          <div class="card">
+            <h3>Reparación de Windows y Red</h3>
+            <p>Consola en vivo para <code>SFC /scannow</code>, <code>DISM</code>, <code>WinSxS</code> y <code>CHKDSK /scan</code>, más diagnóstico de red, prueba de velocidad (Cloudflare), Wi-Fi y Bluetooth.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="seguridad">
+        <h2>Seguridad primero</h2>
+        <p class="section-sub">Construido con guardrails estrictos para proteger tu sistema operativo.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Respaldo y Centro de recuperación</h3>
+            <p>Antes de eliminar residuos o claves del Registro, AdriErase crea copias restaurables en 1 clic (incluyendo archivos <code>.reg</code>).</p>
+          </div>
+          <div class="card">
+            <h3>Modo simulación (sin borrar)</h3>
+            <p>Prueba cualquier escaneo o limpieza viendo exactamente qué se eliminaría sin modificar un solo archivo del sistema.</p>
+          </div>
+          <div class="card">
+            <h3>Privilegios mínimos y auditoría</h3>
+            <p>Arranca como usuario estándar, solicita UAC solo cuando hace falta y registra cada operación en SQLite exportable a CSV/TXT.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <strong>AdriErase</strong> — Desarrollado por <strong>Ing. Adrián Piedra Valverde</strong><br />
+        Todos los derechos reservados • 2026
+      </div>
+      <div>
+        <a href="https://github.com/desarrolloadrianpiedra-prog/AdriErase" target="_blank" rel="noopener">GitHub Releases</a>
+        &nbsp;•&nbsp;
+        <a href="https://github.com/desarrolloadrianpiedra-prog/AdriErase/issues" target="_blank" rel="noopener">Reportar un problema</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Sincroniza automáticamente el número de versión y el enlace Portable con el último Release en GitHub
+    fetch("https://api.github.com/repos/desarrolloadrianpiedra-prog/AdriErase/releases/latest")
+      .then(r => r.ok ? r.json() : null)
+      .then(rel => {
+        if (!rel || !rel.tag_name) return;
+        document.getElementById("version-badge").textContent = `Versión ${rel.tag_name} • Windows 10 y 11 (x64)`;
+        const assets = rel.assets || [];
+        const find = p => assets.find(a => a.name.toLowerCase().includes(p))?.browser_download_url;
+        const std = find("standalone.msi"), lite = find("lite.msi"), port = find("portable");
+        if (std) { document.getElementById("cta-standalone").href = std; document.getElementById("dl-standalone").href = std; }
+        if (port) { document.getElementById("cta-portable").href = port; document.getElementById("dl-portable").href = port; }
+        if (lite) { document.getElementById("dl-lite").href = lite; }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
