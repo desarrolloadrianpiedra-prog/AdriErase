@@ -6,14 +6,14 @@ Desarrollado por **Ing. Adrián Piedra Valverde** — Todos los derechos reserva
 
 ---
 
-## Descargar AdriErase v3.1.0 (x64)
+## Descargar AdriErase v3.1.1 (x64)
 
 Descarga la edición que mejor se adapte a tu equipo desde la sección **[Releases](../../releases/latest)**:
 
 | Edición | Archivo | Tamaño aprox. | ¿Cuál elegir? |
 |---|---|---:|---|
 | **Instalador Standalone (Recomendado)** | `AdriErase_Setup_x64_Standalone.msi` | ~50 MB | Incluye todo lo necesario. Funciona en cualquier Windows 10/11 (64 bits) sin instalar `.NET 10`. |
-| **Edición Portable (USB)** | `AdriErase_v3.1.0_Portable_x64.zip` | ~58 MB | Un solo ejecutable sin instalación. Guarda datos y respaldos en `.\Data\`, ideal para técnicos y memorias USB. |
+| **Edición Portable (USB)** | `AdriErase_v3.1.1_Portable_x64.zip` | ~58 MB | Un solo ejecutable sin instalación. Guarda datos y respaldos en `.\Data\`, ideal para técnicos y memorias USB. |
 | **Instalador Lite** | `AdriErase_Setup_x64_Lite.msi` | ~1,8 MB | Versión ultraligera para equipos que ya tienen `.NET 10 Desktop Runtime (x64)`. |
 
 > **Verificación de integridad:** Cada lanzamiento incluye `SHA256SUMS.txt`. Puedes comprobar tu descarga en PowerShell con `Get-FileHash <archivo> -Algorithm SHA256`.
@@ -24,7 +24,7 @@ Descarga la edición que mejor se adapte a tu equipo desde la sección **[Releas
 
 ## Características principales
 
-- **Panel principal e información del equipo**: programas instalados, espacio ocupado, temporales detectados, estado de Restaurar sistema y ficha de hardware (Windows, CPU, placa base, BIOS, GPU, RAM y tiempo encendido).
+- **Panel principal e información del equipo**: programas instalados, espacio ocupado, temporales detectados, sensores gráficos de espacio en disco y salud/vida útil de batería (en portátiles), estado de Restaurar sistema y ficha de hardware (Windows, CPU, placa base, BIOS, GPU, RAM y tiempo encendido).
 - **Desinstalador avanzado + Limpieza profunda**: inventario Win32, MSI y Microsoft Store, exportación CSV/TXT, punto de restauración previo y limpieza de residuos clasificados por confianza (Alta / Media / Baja) con respaldo automático.
 - **Desinstalar desde carpeta**: selecciona la carpeta de cualquier aplicación para localizar carpetas huérfanas y claves del Registro asociadas y borrarlas en lote con respaldo previo.
 - **Limpieza de Windows + `C:\Windows\Installer`**: temporales, papelera, cachés por navegador (Chrome, Edge, Firefox, Brave), Windows Update seguro y escáner fail-safe de `.msi`/`.msp` huérfanos en `C:\Windows\Installer`.
